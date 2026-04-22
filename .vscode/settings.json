@@ -1,0 +1,8 @@
+{
+    "chat.tools.terminal.autoApprove": {
+        "/^cmd /c \"rmdir /s /q C:\\\\Users\\\\omap\\\\Downloads\\\\Beauty\\\\backend\\\\\\.git && rmdir /s /q C:\\\\Users\\\\omap\\\\Downloads\\\\Beauty\\\\frontend\\\\\\.git && echo done\"$/": {
+            "approve": true,
+            "matchCommandLine": true
+        }
+    }
+}

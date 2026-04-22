@@ -1,0 +1,150 @@
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,600&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --bg: #ffffff;
+  --surface: #faf8f5;
+  --surface-2: #f2ede6;
+  --text-1: #1d1d1f;
+  --text-2: #6e6e73;
+  --text-3: #aeaeb2;
+  --brown: #a0825a;
+  --brown-light: #c8a882;
+  --brown-dark: #6b5132;
+  --sand: #e8ddd0;
+  --border: rgba(0,0,0,0.08);
+  --rose: #d4a5b8;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  background-color: #ffffff;
+  color: var(--text-1);
+  font-family: 'DM Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Scrollbar */
+::-webkit-scrollbar { width: 5px; }
+::-webkit-scrollbar-track { background: #f5f0e8; }
+::-webkit-scrollbar-thumb { background: #c8a882; border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: #a0825a; }
+
+::selection { background: #e8ddd0; color: #1d1d1f; }
+
+@layer components {
+  /* ── Boutons Apple-style ── */
+  .btn-primary {
+    @apply relative overflow-hidden inline-flex items-center justify-center;
+    @apply bg-[#1d1d1f] text-white font-dm font-medium;
+    @apply px-7 py-3.5 rounded-full text-sm tracking-wide;
+    @apply transition-all duration-200;
+    @apply hover:bg-[#3a3a3c] active:scale-[0.98];
+    letter-spacing: 0.01em;
+  }
+
+  .btn-brown {
+    @apply relative overflow-hidden inline-flex items-center justify-center;
+    @apply bg-[#a0825a] text-white font-dm font-medium;
+    @apply px-7 py-3.5 rounded-full text-sm tracking-wide;
+    @apply transition-all duration-200;
+    @apply hover:bg-[#8a6e4a] active:scale-[0.98];
+  }
+
+  .btn-rose {
+    @apply relative overflow-hidden inline-flex items-center justify-center;
+    @apply bg-[#d4a5b8] text-[#1d1d1f] font-dm font-medium;
+    @apply px-7 py-3.5 rounded-full text-sm tracking-wide;
+    @apply transition-all duration-200;
+    @apply hover:bg-[#c8849c] hover:text-white active:scale-[0.98];
+  }
+
+  .btn-outline {
+    @apply relative overflow-hidden inline-flex items-center justify-center;
+    @apply border border-[rgba(0,0,0,0.15)] text-[#1d1d1f] font-dm font-medium;
+    @apply px-7 py-3.5 rounded-full text-sm tracking-wide bg-transparent;
+    @apply transition-all duration-200;
+    @apply hover:border-[#1d1d1f] hover:bg-[rgba(0,0,0,0.04)] active:scale-[0.98];
+  }
+
+  .btn-outline-white {
+    @apply relative overflow-hidden inline-flex items-center justify-center;
+    @apply border border-white/30 text-white font-dm font-medium;
+    @apply px-7 py-3.5 rounded-full text-sm tracking-wide bg-transparent;
+    @apply transition-all duration-200;
+    @apply hover:bg-white/10 hover:border-white/60 active:scale-[0.98];
+  }
+
+  /* ── Carte produit Apple-style ── */
+  .product-card {
+    @apply bg-[#faf8f5] rounded-2xl overflow-hidden transition-all duration-300 cursor-pointer;
+    @apply hover:scale-[1.02] hover:shadow-xl;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.06), 0 4px 16px rgba(0,0,0,0.04);
+  }
+
+  /* ── Skeleton ── */
+  .skeleton {
+    background: linear-gradient(90deg, #f0ece4 25%, #faf8f5 50%, #f0ece4 75%);
+    background-size: 200% 100%;
+    animation: shimmer 1.5s infinite;
+    border-radius: 12px;
+  }
+
+  /* ── Section title ── */
+  .section-title {
+    @apply font-playfair text-3xl md:text-4xl font-normal tracking-tight text-[#1d1d1f];
+  }
+
+  /* ── Divider ── */
+  .gold-divider {
+    @apply w-10 h-px bg-[#c8a882] mx-auto my-5;
+  }
+
+  /* ── Badges ── */
+  .badge-new {
+    @apply absolute top-3 left-3 bg-[#a0825a] text-white text-[10px] font-dm font-medium px-2.5 py-1 rounded-full tracking-wider uppercase;
+  }
+  .badge-best {
+    @apply absolute top-3 left-3 bg-[#1d1d1f] text-white text-[10px] font-dm font-medium px-2.5 py-1 rounded-full tracking-wider uppercase;
+  }
+
+  /* ── Form inputs Apple-style ── */
+  .form-input {
+    @apply w-full border border-[rgba(0,0,0,0.12)] rounded-xl px-4 py-3.5 font-dm text-sm text-[#1d1d1f];
+    @apply focus:outline-none focus:border-[#a0825a] focus:ring-2 focus:ring-[#a0825a]/10;
+    @apply transition-all duration-200 bg-white;
+  }
+  .form-label {
+    @apply block font-dm text-xs font-medium uppercase tracking-wider text-[#6e6e73] mb-2;
+  }
+
+  /* ── Stars ── */
+  .star-filled { color: #a0825a; }
+  .star-empty  { color: #ddd5c8; }
+}
+
+/* ── Page transitions ── */
+.page-enter { opacity: 0; transform: translateY(12px); }
+.page-enter-active {
+  opacity: 1; transform: translateY(0);
+  transition: opacity 0.35s ease, transform 0.35s ease;
+}
+
+/* ── Scroll reveal ── */
+.reveal {
+  opacity: 0; transform: translateY(28px);
+  transition: opacity 0.7s cubic-bezier(0.25,0.46,0.45,0.94), transform 0.7s cubic-bezier(0.25,0.46,0.45,0.94);
+}
+.reveal.visible { opacity: 1; transform: translateY(0); }
+
+/* ── Apple-style image zoom ── */
+.img-zoom { transition: transform 0.6s cubic-bezier(0.25,0.46,0.45,0.94); }
+.img-zoom:hover { transform: scale(1.04); }
+

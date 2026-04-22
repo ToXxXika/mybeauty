@@ -1,0 +1,10 @@
+node_modules/
+.next/
+out/
+backend/db.json
+.env
+.env.local
+.env.*.local
+npm-debug.log*
+yarn-error.log*
+.DS_Store
